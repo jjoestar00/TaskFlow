@@ -1,16 +1,26 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TaskForm from "./Taskform";
 import TaskList from "./TaskList";
 
 function Dashboard() {
-  const [tasks, setTasks] = useState([
+  const [tasks, setTasks] = useState(() => {
+  const savedTasks = localStorage.getItem("tasks");
+
+  if (savedTasks) {
+    return JSON.parse(savedTasks);
+  }
+
+  return [
     { id: 1, title: "Studiare React", completed: true },
     { id: 2, title: "Allenarsi", completed: false },
     { id: 3, title: "Aggiornare il portfolio", completed: true },
     { id: 4, title: "Studiare JavaScript", completed: false },
     { id: 5, title: "Caricare progetto su GitHub", completed: false },
-  ]);
+  ];
+});
+  useEffect(() => {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}, [tasks]);
 
   function calculateCompleted(tasks) {
     const completed = tasks.filter((task) => {

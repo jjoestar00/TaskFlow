@@ -2,7 +2,12 @@ function TaskItem({ title, completed, onToggle, onDelete }) {
   return (
     <li onClick={onToggle}>
       {title} {completed ? "✅" : "⬜"}
-      <button onClick={onDelete}>Elimina</button>
+      <button onClick={(event) => {
+  event.stopPropagation();
+  onDelete();
+}}>
+  Elimina
+</button>
     </li>
   );
 }
