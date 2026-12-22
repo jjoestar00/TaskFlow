@@ -2,9 +2,9 @@
 function TaskItem({ title, completed, onToggle, onDelete }) {
   return (
     <li onClick={onToggle}>
-      <span>
-        {title} {completed ? "✅" : "⬜"}
-      </span>
+      <span className={completed ? "completed" : ""}>
+  {title} {completed ? "✅" : "⬜"}
+    </span>
 
       <button
         onClick={(event) => {
