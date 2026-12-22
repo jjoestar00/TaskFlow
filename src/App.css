@@ -13,11 +13,25 @@ body {
 
 /* HEADER */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 82px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(163, 230, 53, 0.18);
+  background:
+    linear-gradient(180deg, rgba(16, 18, 16, 0.96), rgba(16, 18, 16, 0.88));
+  backdrop-filter: blur(14px);
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  min-height: 82px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 6%;
-  border-bottom: 1px solid #292d29;
+  padding: 20px 6%;
 }
 
 .header-logo h1 {
@@ -29,6 +43,58 @@ body {
 .header p {
   color: #929a91;
   font-size: 14px;
+}
+
+.soundwave {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.soundwave span {
+  width: clamp(3px, 0.35vw, 7px);
+  height: 18%;
+  border-radius: 999px;
+  background: #a3e635;
+  box-shadow: 0 0 14px rgba(163, 230, 53, 0.8);
+  animation: soundwave 1.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--bar) * -90ms);
+}
+
+.soundwave span:nth-child(3n) {
+  animation-duration: 1.25s;
+}
+
+.soundwave span:nth-child(4n) {
+  animation-duration: 2.2s;
+}
+
+@keyframes soundwave {
+  0% {
+    height: 12%;
+    opacity: 0.35;
+  }
+
+  45% {
+    height: 70%;
+    opacity: 1;
+  }
+
+  100% {
+    height: 28%;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soundwave span {
+    animation: none;
+  }
 }
 
 /* DASHBOARD */
@@ -142,8 +208,14 @@ form button {
 /* RESPONSIVE */
 @media (max-width: 650px) {
   .header {
+    min-height: 96px;
+  }
+
+  .header-content {
+    min-height: 96px;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: center;
     gap: 10px;
   }
 
