@@ -27,6 +27,16 @@ function Dashboard() {
       completed: false,
     };
 
+    function toggleTask(id) {
+  setTasks((previousTasks) =>
+    previousTasks.map((task) =>
+      task.id === id
+        ? { ...task, completed: !task.completed }
+        : task
+    )
+  );
+}
+
     setTasks((previousTasks) => [...previousTasks, newTask]);
   }
 
@@ -58,7 +68,7 @@ function Dashboard() {
 
       <TaskForm onAddTask={addTask} />
 
-      <TaskList tasks={tasks} />
+      <TaskList tasks={tasks} onToggleTask={toggleTask} /> 
     </section>
   );
 }
