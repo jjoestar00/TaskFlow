@@ -1,7 +1,17 @@
 
+import { useState } from "react";
+import TaskForm from "./Taskform";
 import TaskList from "./TaskList";
 
 function Dashboard() {
+  const [tasks, setTasks] = useState([
+    { id: 1, title: "Studiare React", completed: true },
+    { id: 2, title: "Allenarsi", completed: false },
+    { id: 3, title: "Aggiornare il portfolio", completed: true },
+    { id: 4, title: "Studiare JavaScript", completed: false },
+    { id: 5, title: "Caricare progetto su GitHub", completed: false },
+  ]);
+
   function calculateCompleted(tasks) {
     const completed = tasks.filter((task) => {
       return task.completed === true;
@@ -10,13 +20,15 @@ function Dashboard() {
     return completed.length;
   }
 
-  const tasks = [
-    { id: 1, title: "Studiare React", completed: true },
-    { id: 2, title: "Allenarsi", completed: false },
-    { id: 3, title: "Aggiornare il portfolio", completed: true },
-    { id: 4, title: "Studiare JavaScript", completed: false },
-    { id: 5, title: "Caricare progetto su GitHub", completed: false },
-  ];
+  function addTask(title) {
+    const newTask = {
+      id: Date.now(),
+      title: title,
+      completed: false,
+    };
+
+    setTasks((previousTasks) => [...previousTasks, newTask]);
+  }
 
   const totalTasks = tasks.length;
   const completedTasks = calculateCompleted(tasks);
@@ -43,6 +55,8 @@ function Dashboard() {
           <span>{pendingTasks}</span>
         </div>
       </div>
+
+      <TaskForm onAddTask={addTask} />
 
       <TaskList tasks={tasks} />
     </section>
