@@ -16,3 +16,42 @@
   color: #999999;
   font-size: 14px;
 }
+
+
+.dashboard {
+  padding: 40px;
+}
+
+.dashboard h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.dashboard p {
+  color: #999999;
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stats > div {
+  background-color: #1c1c1c;
+  border: 1px solid #303030;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.stats h3 {
+  color: #999999;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.stats span {
+  font-size: 32px;
+  font-weight: bold;
+}
