@@ -1,10 +1,9 @@
-function TaskItem({ title, completed, onToggle }) {
+function TaskItem({ title, completed, onToggle, onDelete }) {
   return (
-    
-     <li onClick={onToggle}>
-  {title} {completed ? "✅" : "⬜"}
-</li>
-    
+    <li onClick={onToggle}>
+      {title} {completed ? "✅" : "⬜"}
+      <button onClick={onDelete}>Elimina</button>
+    </li>
   );
 }
 

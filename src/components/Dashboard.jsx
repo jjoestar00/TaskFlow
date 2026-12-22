@@ -20,6 +20,7 @@ function Dashboard() {
     return completed.length;
   }
 
+  // Aggiunge una nuova attività
   function addTask(title) {
     const newTask = {
       id: Date.now(),
@@ -27,17 +28,25 @@ function Dashboard() {
       completed: false,
     };
 
-    function toggleTask(id) {
-  setTasks((previousTasks) =>
-    previousTasks.map((task) =>
-      task.id === id
-        ? { ...task, completed: !task.completed }
-        : task
-    )
-  );
-}
-
     setTasks((previousTasks) => [...previousTasks, newTask]);
+  }
+
+  // Cambia lo stato di completamento
+  function toggleTask(id) {
+    setTasks((previousTasks) =>
+      previousTasks.map((task) =>
+        task.id === id
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    );
+  }
+
+  // Elimina un'attività
+  function deleteTask(id) {
+    setTasks((previousTasks) =>
+      previousTasks.filter((task) => task.id !== id)
+    );
   }
 
   const totalTasks = tasks.length;
@@ -68,7 +77,11 @@ function Dashboard() {
 
       <TaskForm onAddTask={addTask} />
 
-      <TaskList tasks={tasks} onToggleTask={toggleTask} /> 
+      <TaskList
+        tasks={tasks}
+        onToggleTask={toggleTask}
+        onDeleteTask={deleteTask}
+      />
     </section>
   );
 }

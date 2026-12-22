@@ -1,6 +1,6 @@
 import TaskItem from "./TaskItem";
 
-function TaskList({ tasks, onToggleTask }) {
+function TaskList({ tasks, onToggleTask, onDeleteTask }) {
     return(
         <section>
         <h2>Le tue attività</h2>
@@ -11,6 +11,7 @@ function TaskList({ tasks, onToggleTask }) {
     title={task.title}
     completed={task.completed}
     onToggle={() => onToggleTask(task.id)}
+    onDelete={() => onDeleteTask(task.id)}
   />
 ))}
 </ul>
